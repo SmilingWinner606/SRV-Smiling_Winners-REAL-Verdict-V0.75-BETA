@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "SRV - Smiling_Winner's REAL Verdict",
+  "version": "0.75.0",
+  "description": "Rates 0-100% how earned a Roblox user's Verified badge looks, from public games, groups, followers, value and age.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SRV - Smiling_Winner's REAL Verdict",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.roblox.com/*",
+    "https://api.rolimons.com/*",
+    "https://www.rolimons.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.roblox.com/*", "https://devforum.roblox.com/*"],
+      "js": ["flagged-users.js", "easter-eggs.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/bona-fide.png", "sounds/deep-dive.ogg"],
+      "matches": ["https://www.roblox.com/*", "https://devforum.roblox.com/*"]
+    }
+  ]
+}

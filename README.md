@@ -14,6 +14,33 @@ optional checks: possible PG (stolen) accounts from badge history, and botted fo
 sample of the user's followers. Treat the rating with discretion: it isn't always a sign of a
 user's true notoriety, but it's much closer than Roblox's Verified system.
 
+## Is it safe?
+
+Being careful with Roblox extensions is smart: fake ones are a common way accounts get stolen.
+Here's what SRV can and can't do, and where to check it yourself.
+
+- **You can read every line.** The [`SRV` folder](SRV) in this repository holds the same files
+  as the download (the Firefox download differs only in `manifest.json`). It's plain, readable
+  JavaScript, nothing minified or scrambled, and SRV never downloads code to run later: what's
+  in that folder is everything it runs.
+- **It can't read your Roblox cookie.** An extension needs the "cookies" permission to read
+  cookies, and SRV doesn't ask for it. [`manifest.json`](SRV/manifest.json) asks only for
+  `storage` (to save your settings and recent results in your browser) and for access to
+  roblox.com and rolimons.com.
+- **It only reads, it never acts.** Every web request is in
+  [`background.js`](SRV/background.js) and [`srv-core.js`](SRV/srv-core.js), and they only
+  read: games, groups, followers, badges, values. Nothing in SRV buys, trades, sends messages or
+  friend requests, or changes anything on your account.
+- **Your sign-in is used for three lists only.** Roblox shows badge, follower and friends lists
+  only to signed-in visitors, so those requests (marked `login: true` in the code) go out with
+  your sign-in. Your browser adds it to the request; SRV itself never sees it. Every other
+  request goes out signed out.
+- **There's no server behind it.** SRV talks only to Roblox, Rolimons (limited values) and
+  GitHub (to check for a new version). No analytics, and nothing is sent to its maker.
+- **You can check your download.** The release page lists a SHA-256 next to each zip. To make
+  sure yours is the published file, compare it with the output of `Get-FileHash SRV-x.y.z.zip`
+  (Windows PowerShell) or `shasum -a 256 SRV-x.y.z.zip` (Mac).
+
 ## Install
 
 Works on computers (Windows, Mac, Linux), not on phones. Safari isn't supported.
@@ -128,10 +155,9 @@ download link. Nothing is installed by itself. To update:
 
 ## Privacy
 
-SRV only talks to Roblox (roblox.com), Rolimons (limited values) and GitHub (the update
-check). It sends nothing about you anywhere else. Your browser's Roblox sign-in is used only
-for the lists Roblox won't show signed-out visitors: badges, followers and friends. Results
-are saved in your browser for a few hours to a few days, to keep requests down.
+See [Is it safe?](#is-it-safe) for what SRV sends where. Scores and check results are saved in
+your browser for a few hours to a few days, to keep requests down, and removing SRV deletes
+them.
 
-The full documentation (how the score is built, every check, the settings) is `README.md`
-inside the download.
+The full documentation (how the score is built, every check, the settings) is
+[`SRV/README.md`](SRV/README.md), also inside the download.
