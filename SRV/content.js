@@ -62,10 +62,24 @@
     return b.contains("light-theme") || b.contains("color-mode-light") || h.contains("color-mode-light");
   }
 
-  function send(msg) {
-    return ext.runtime.sendMessage(msg).catch(e => ({
-      ok: false, error: /context invalidated/i.test(String(e)) ? "Extension was reloaded - refresh the page" : String(e),
-    }));
+  // "Receiving end does not exist": nothing in the background is listening. Usually the background
+  // part failed to start (for example the Firefox download loaded into a Chromium browser), so the
+  // message says what to check. It may also just be starting up, so it's tried twice more first.
+  const NO_BACKGROUND = /Receiving end does not exist|Could not establish connection/i;
+  const NO_BACKGROUND_HELP = "SRV's background part isn't running, so nothing can be scored. Open your browser's " +
+    "extensions page and look at SRV: if it shows Errors, or you loaded the -firefox download, remove SRV and load " +
+    "the SRV folder from SRV-x.y.z.zip instead (Firefox: the -firefox zip). Then refresh this page.";
+  async function send(msg) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await ext.runtime.sendMessage(msg);
+      } catch (e) {
+        const s = String(e && e.message || e);
+        if (NO_BACKGROUND.test(s) && attempt < 2) { await new Promise(r => setTimeout(r, 1000)); continue; }
+        return { ok: false, error: /context invalidated/i.test(s) ? "Extension was reloaded - refresh the page"
+          : NO_BACKGROUND.test(s) ? NO_BACKGROUND_HELP : s };
+      }
+    }
   }
 
   // ---------- badges ----------

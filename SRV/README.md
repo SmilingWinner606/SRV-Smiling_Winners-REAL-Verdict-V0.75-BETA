@@ -22,7 +22,12 @@ Add-on...** and pick `SRV-x.y.z-firefox.zip` from a release (or, on the dev PC,
 it closes, because it only keeps add-ons Mozilla has signed. The Firefox package differs only
 in its manifest: a background page listing `srv-config.js`, `srv-core.js`, `srv-why.js` and
 `background.js` (Firefox has no extension service workers), and the add-on id
-`srv@smilingwinner606`. The code is shared: it uses Firefox's `browser` API where it exists,
+`srv@smilingwinner606`. It keeps the `service_worker` line too, so it also works if loaded into
+a Chromium browser by mistake (Chromium uses that line and ignores the list; Firefox does the
+opposite). Without it, a Brave tester who loaded the Firefox download got "SRV ⚠ - Could not
+establish connection. Receiving end does not exist." (v0.75.0). If the background part still
+isn't running, the popup now says what to check instead of that message, after two retries a
+second apart. The code is shared: it uses Firefox's `browser` API where it exists,
 else Chromium's `chrome`.
 
 After you edit a file, press the reload arrow on the extension's card (Firefox: Reload on

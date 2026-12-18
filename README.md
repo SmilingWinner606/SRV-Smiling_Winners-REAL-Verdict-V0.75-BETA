@@ -14,6 +14,14 @@ optional checks: possible PG (stolen) accounts from badge history, and botted fo
 sample of the user's followers. Treat the rating with discretion: it isn't always a sign of a
 user's true notoriety, but it's much closer than Roblox's Verified system.
 
+![SRV on a Verified account it rates 100%, BONA-FIDE: the popup shows both optional checks passed, the reasons, and the points breakdown](screenshots/example-bona-fide.png)
+
+*A Verified account SRV rates 100% (BONA-FIDE), with the PG check and follower probe run.*
+
+![SRV on a Verified account it rates 1%, FAKE: the popup lists the reasons and the points breakdown](screenshots/example-fake.png)
+
+*A Verified account SRV rates 1% (FAKE), with the reasons and the points breakdown.*
+
 ## Is it safe?
 
 Being careful with Roblox extensions is smart: fake ones are a common way accounts get stolen.
@@ -140,6 +148,18 @@ doesn't allow this):
 **If no badge appears in Firefox:** type `about:addons` into the address bar, click SRV, open
 the **Permissions** tab and turn on the switches for the Roblox and Rolimons sites, then refresh
 the Roblox page.
+
+### If something goes wrong
+
+- **The badge says "SRV ⚠" and the popup says SRV's background part isn't running** (older
+  versions: "Could not establish connection. Receiving end does not exist"): open your
+  browser's extensions page and find SRV. If it has an **Errors** button, or you loaded the
+  `-firefox` download in a Chromium browser, click **Remove**, then load the `SRV` folder from
+  **SRV-x.y.z.zip** as described above. Refresh the Roblox page afterwards.
+- **No badge at all:** make sure SRV's switch is on, on the extensions page, then refresh the
+  Roblox page.
+- **"Extension was reloaded - refresh the page":** SRV was reloaded or updated while the page
+  was open. Refresh the page.
 
 ## Updates
 
